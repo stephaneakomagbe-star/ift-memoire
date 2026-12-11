@@ -20,7 +20,7 @@ class Settings(BaseSettings):
     notion_communities_db_id: str = ""
 
     groq_api_key: str = ""
-    groq_model: str = "llama-3.3-70b-versatile"
+    groq_model: str = "openai/gpt-oss-120b"
 
     cache_ttl_seconds: int = 600
 
