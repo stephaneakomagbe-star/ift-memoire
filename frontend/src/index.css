@@ -1,0 +1,19 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body { @apply bg-fond text-bleu-nuit font-sans antialiased; }
+  h1, h2, h3 { @apply font-serif; }
+  :focus-visible { outline: 2px solid #0055A4; outline-offset: 2px; }
+}
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-sm px-4 py-2.5 text-sm font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed; }
+  .btn-primary { @apply btn bg-bleu text-white hover:bg-bleu-nuit; }
+  .btn-accent { @apply btn bg-rouge text-white hover:bg-rouge-fonce; }
+  .btn-gold { @apply btn bg-rouge text-white hover:bg-rouge-fonce; } /* ancien nom, même rendu */
+  .btn-ghost { @apply btn border border-bleu/30 text-bleu hover:bg-bleu/5; }
+  .field { @apply w-full rounded-sm border border-bleu-nuit/20 bg-white px-3 py-2 text-sm placeholder:text-ardoise focus:border-bleu; }
+  .label { @apply mb-1 block text-sm font-medium; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

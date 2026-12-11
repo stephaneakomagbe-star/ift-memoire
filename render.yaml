@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: ift-memoire-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - {key: ENV, value: production}
+      - {key: COOKIE_SECURE, value: "true"}
+      - {key: COOKIE_SAMESITE, value: none}
+      - {key: FRONTEND_ORIGIN, sync: false}
+      - {key: SESSION_SECRET, generateValue: true}
+      - {key: ADMIN_EMAIL, sync: false}
+      - {key: ADMIN_PASSWORD_HASH, sync: false}
+      - {key: NOTION_TOKEN, sync: false}
+      - {key: NOTION_EVENTS_DB_ID, sync: false}
+      - {key: NOTION_COMMUNITIES_DB_ID, sync: false}
+      - {key: GROQ_API_KEY, sync: false}
