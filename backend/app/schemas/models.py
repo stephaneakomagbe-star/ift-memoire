@@ -1,7 +1,7 @@
 from typing import Literal
 from pydantic import BaseModel, Field
 
-CATEGORIES = ["Culture", "Cinéma", "Littérature", "Musique", "Éducation", "Langue française", "Arts visuels", "Débat", "Autre"]
+CATEGORIES = ["Culture", "Cinéma", "Littérature", "Musique", "Éducation", "Langue française", "Arts visuels", "Débat", "Numérique", "Autre"]
 
 
 class Community(BaseModel):
@@ -67,6 +67,7 @@ class PublishRequest(BaseModel):
     participants: int | None = Field(default=None, ge=0)
     community_id: str | None = None
     media_url: str = ""
+    cover: str = Field(default="", max_length=500)
     source_text: str = ""
     validated: bool = False
 

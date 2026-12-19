@@ -7,10 +7,10 @@ import { useApi } from "../../hooks/useAsync";
 import type { Community, EventItem, Extraction } from "../../types";
 import { ErrorBlock } from "../../components/ui";
 
-const CATEGORIES = ["Culture", "Cinéma", "Littérature", "Musique", "Éducation", "Langue française", "Arts visuels", "Débat", "Autre"];
+const CATEGORIES = ["Culture", "Cinéma", "Littérature", "Musique", "Éducation", "Langue française", "Arts visuels", "Débat", "Numérique", "Autre"];
 const norm = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
 
-interface Draft { title: string; date: string; category: string; summary: string; description: string; speakers: string; participants: string; community_id: string; media_url: string }
+interface Draft { title: string; date: string; category: string; summary: string; description: string; speakers: string; participants: string; community_id: string; media_url: string; cover: string }
 
 export default function Studio() {
   const qc = useQueryClient();
@@ -31,7 +31,7 @@ export default function Studio() {
       const match = communities.data?.find((c) => x.community && norm(c.name) === norm(x.community));
       setHint(x.community && !match ? `Communauté citée dans le texte : « ${x.community} ». Elle n'existe pas encore dans Notion : créez-la ou choisissez-en une.` : "");
       setMissing(([["title", x.title], ["date", x.date], ["summary", x.summary], ["description", x.description], ["speakers", x.speakers.length ? "x" : null], ["participants", x.participants]] as const).filter(([, v]) => v == null || v === "").map(([k]) => k));
-      setDraft({ title: x.title ?? "", date: x.date ?? "", category: x.category ?? "Autre", summary: x.summary ?? "", description: x.description ?? "", speakers: x.speakers.join(", "), participants: x.participants?.toString() ?? "", community_id: match?.id ?? "", media_url: x.media_links[0] ?? "" });
+      setDraft({ title: x.title ?? "", date: x.date ?? "", category: x.category ?? "Autre", summary: x.summary ?? "", description: x.description ?? "", speakers: x.speakers.join(", "), participants: x.participants?.toString() ?? "", community_id: match?.id ?? "", media_url: x.media_links[0] ?? "", cover: "" });
     } catch (e) { setErr(e); } finally { setBusy(null); }
   };
 
@@ -39,7 +39,7 @@ export default function Studio() {
     if (!draft) return;
     setBusy("publish"); setErr(null);
     try {
-      const ev = await api.post<EventItem>("/admin/events", { ...draft, date: draft.date || null, participants: draft.participants === "" ? null : Number(draft.participants), community_id: draft.community_id || null, source_text: text, validated });
+      const ev = await api.post<EventItem>("/admin/events", { ...draft, date: draft.date || null, participants: draft.participants === "" ? null : Number(draft.participants), community_id: draft.community_id || null, cover: draft.cover, source_text: text, validated });
       setPublished(ev); setDraft(null); setText(""); await qc.invalidateQueries();
     } catch (e) { setErr(e); } finally { setBusy(null); }
   };
@@ -79,6 +79,7 @@ export default function Studio() {
             <div><label className="label" htmlFor="p">Participants estimés{flag("participants")}</label><input id="p" type="number" min={0} className="field" value={draft.participants} onChange={(e) => set("participants", e.target.value)} /></div>
             <div><label className="label" htmlFor="co">Communauté</label><select id="co" className="field" value={draft.community_id} onChange={(e) => set("community_id", e.target.value)}><option value="">Aucune</option>{communities.data?.filter((c) => !c.demo).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select></div>
             <div><label className="label" htmlFor="m">Lien média</label><input id="m" type="url" className="field" value={draft.media_url} onChange={(e) => set("media_url", e.target.value)} /></div>
+            <div className="sm:col-span-2"><label className="label" htmlFor="cv">Image de couverture (adresse https de l'image, facultatif)</label><input id="cv" type="url" className="field" placeholder="https://ift-memoire.vercel.app/archives/mon-image.jpg" value={draft.cover} onChange={(e) => set("cover", e.target.value)} /></div>
           </div>
           <label className="mt-6 flex items-start gap-3 text-sm"><input type="checkbox" className="mt-1" checked={validated} onChange={(e) => setValidated(e.target.checked)} />J'ai relu chaque champ et je valide cette fiche pour publication.</label>
           <button className="btn-gold mt-4" disabled={!validated || draft.title.trim().length < 3 || busy !== null} onClick={publish}>

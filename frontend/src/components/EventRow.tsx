@@ -14,7 +14,12 @@ export default function EventRow({ e }: { e: EventItem }) {
           {e.summary && <p className="mt-1 max-w-2xl text-ardoise">{e.summary}</p>}
           <p className="mt-2 text-sm text-ardoise">{[e.category, e.community_name].filter(Boolean).join(" — ")}</p>
         </div>
-        <ArrowRight className="hidden h-5 w-5 self-center text-dore-fonce sm:block" aria-hidden />
+        {e.cover ? (
+          <img src={e.cover} alt="" loading="lazy" onError={(ev) => (ev.currentTarget.style.display = "none")}
+            className="hidden h-20 w-28 object-cover object-top sm:block" />
+        ) : (
+          <ArrowRight className="hidden h-5 w-5 self-center text-dore-fonce sm:block" aria-hidden />
+        )}
       </Link>
     </li>
   );

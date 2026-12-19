@@ -144,6 +144,8 @@ def create_event(data: dict) -> Event:
         props["Participants estimés"] = {"number": data["participants"]}
     if data.get("media_url"):
         props["Lien média"] = {"url": data["media_url"]}
+    if data.get("cover"):
+        props["Image de couverture"] = {"url": data["cover"]}
     if data.get("community_id"):
         props["Communauté associée"] = {"relation": [{"id": data["community_id"]}]}
     try:

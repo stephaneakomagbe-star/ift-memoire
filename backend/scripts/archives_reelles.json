@@ -1,0 +1,54 @@
+{
+  "community": {
+    "name": "Les Pros de la Tech",
+    "domain": "Numérique et technologie",
+    "description": "Communauté tech qui organise des ateliers et rencontres gratuits à l'Institut français du Togo (#AteliersLPT, #TechMeetUp)."
+  },
+  "base_cover_url": "https://ift-memoire.vercel.app/archives/",
+  "events": [
+    {
+      "title": "Atelier Vibe coding : Plan with Miro, Build with AI",
+      "date": "2026-11-11",
+      "category": "Numérique",
+      "summary": "Atelier gratuit de vibe coding : planifier avec Miro et construire avec l'IA, à l'Institut français du Togo.",
+      "description": "Atelier gratuit « Plan with Miro, Build with AI : Vibe Coding Workshop – Lomé », organisé à l'Institut français du Togo le mercredi 11 novembre 2026, de 14h30 à 17h, dans le cadre des Miro Meetups. Organisation : Jean-Pierre AMONY, Caleb et la communauté Miro, avec Les Pros de la Tech. Partenaires visibles sur les visuels de l'événement : Miro et Cursor. Hashtags : #TechMeetUp et #AteliersLPT.",
+      "speakers": "Jean-Pierre AMONY, Caleb (organisateurs)",
+      "media_url": "https://luma.com/tgo2o4xr",
+      "cover_file": "atelier-vibe-coding.jpg",
+      "source_text": "Affiche « Les ateliers de novembre » (Les Pros de la Tech) et page d'inscription Luma de l'événement."
+    },
+    {
+      "title": "Atelier Design avec Friends of Figma Lomé",
+      "date": "2026-11-18",
+      "category": "Numérique",
+      "summary": "Atelier gratuit de design autour de Figma, Buzz, FigJam et Sites, avec Friends of Figma Lomé.",
+      "description": "Atelier Design organisé à l'Institut français du Togo le mercredi 18 novembre 2026, de 14h à 17h, avec Friends of Figma Lomé et Les Pros de la Tech. Outils de l'atelier : Figma, Buzz, FigJam et Sites. Entrée gratuite sur inscription. Hashtags : #TechMeetUp et #AteliersLPT.",
+      "speakers": "",
+      "media_url": "https://friends.figma.com/e/m5gnke",
+      "cover_file": "atelier-design.jpg",
+      "source_text": "Affiche « Atelier Design · mercredi 18 nov. » (Les Pros de la Tech x Friends of Figma Lomé)."
+    },
+    {
+      "title": "Atelier Notion for Students",
+      "date": "2026-11-25",
+      "category": "Éducation",
+      "summary": "Organiser ses études avec Notion : notes, tâches et ressources réunies dans un seul espace.",
+      "description": "Atelier « Notion for Students » organisé à l'Institut français du Togo le mercredi 25 novembre 2026, de 14h à 17h, par Les Pros de la Tech. Au programme : réunir ses notes, ses tâches et ses ressources dans un seul espace, avec des démonstrations et un exercice pratique. Aucun prérequis. Les participants repartent avec un espace Notion prêt à l'emploi (Cours, Projets, Portfolio).",
+      "speakers": "",
+      "media_url": "https://luma.com/csv6qqp5",
+      "cover_file": "atelier-notion-students.jpg",
+      "source_text": "Affiches « Notion for Students » et « Ce que tu repars avec » (Les Pros de la Tech)."
+    },
+    {
+      "title": "Notion Fest Lomé : Innovate with AI, Building Smarter Businesses",
+      "date": "2026-12-19",
+      "category": "Numérique",
+      "summary": "Rencontre Les Pros de la Tech x Notion Fest sur l'IA et l'organisation, à l'Institut français du Togo.",
+      "description": "Notion Fest, organisé par Les Pros de la Tech (Les Pros de la Tech x Notion Fest), le samedi 19 décembre 2026 à 8h (GMT) à l'Institut français du Togo. Thème : « Innovate with AI – Building Smarter Businesses ». Au programme : comprendre le tournant de l'IA, IA et programmation, IA et créativité, IA et Notion, échanges et networking. Intervenant : Amine Marnissi (Notion), sujet « Notion Vision for Business by Use Cases ». Un cas pratique en trois étapes présente comment passer de notes dispersées à un suivi de projet clair. Partenaire de l'événement : My Staff. Inscription gratuite. Hashtags : #NotionFest et #TechMeetUp.",
+      "speakers": "Amine Marnissi (Notion)",
+      "media_url": "",
+      "cover_file": "notion-fest-2026.jpg",
+      "source_text": "Affiches Notion Fest (Innovate with AI, Speaker, Partenaire My Staff, Cas pratique)."
+    }
+  ]
+}
