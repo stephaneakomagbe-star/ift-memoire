@@ -10,7 +10,9 @@ services:
     envVars:
       - {key: ENV, value: production}
       - {key: COOKIE_SECURE, value: "true"}
-      - {key: COOKIE_SAMESITE, value: none}
+      # Les appels /api passent par Vercel (frontend/vercel.json) : le cookie est donc de même site.
+      - {key: COOKIE_SAMESITE, value: lax}
+      - {key: GROQ_MODEL, value: openai/gpt-oss-120b}
       - {key: FRONTEND_ORIGIN, sync: false}
       - {key: SESSION_SECRET, generateValue: true}
       - {key: ADMIN_EMAIL, sync: false}
